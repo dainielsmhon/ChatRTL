@@ -1,0 +1,17 @@
+{
+  "name": "chatrtl",
+  "version": "1.0.0",
+  "description": "תוסף כרום שמיישר נכון עברית וערבית באתרי צ'אט AI",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser-check.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "lint": "eslint src tools test",
+    "zip": "node tools/package.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}

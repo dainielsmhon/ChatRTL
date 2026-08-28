@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chat fixture</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; }
+    main { max-width: 720px; margin: 0 auto; }
+    .message { border: 1px solid #ddd; border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; }
+    pre { background: #f4f4f5; padding: 10px; border-radius: 8px; overflow-x: auto; }
+    ul { padding-left: 1.6em; }
+    blockquote { border-left: 3px solid #ccc; padding-left: 1em; margin-inline: 0; }
+    textarea { width: 100%; height: 70px; font: inherit; }
+    .composer [contenteditable] { border: 1px solid #ccc; border-radius: 8px; min-height: 40px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <!--
+    עמוד בדיקה שמחקה את מבנה ה-DOM של אתרי צ'אט: הודעות עם פסקאות, רשימה,
+    בלוק קוד, ציטוט, ושתי צורות של תיבת הקלדה. משמש את test/browser-check.mjs.
+  -->
+  <main>
+    <div class="message" id="m1">
+      <p id="p-he">שלום! זו תשובה בעברית שאמורה להיות מיושרת לימין.</p>
+      <p id="p-en">This is an English answer and it must stay left aligned.</p>
+      <p id="p-mixed">התקנתי את ה-Chrome extension עם manifest v3 ובדקתי שהוא עובד.</p>
+      <p id="p-en-he">The Hebrew word for peace is שלום and the rest is English text here.</p>
+      <p id="p-site-dir" dir="ltr">פסקה עברית שהאתר עצמו סימן במפורש כ-LTR.</p>
+      <p id="p-code">אפשר להריץ <code id="inline-code">npm install --save-dev playwright</code> ואז לבדוק.</p>
+      <ul id="list">
+        <li id="li-he">פריט ראשון ברשימה בעברית</li>
+        <li id="li-he2">פריט שני עם מונח לועזי — service worker</li>
+      </ul>
+      <pre id="codeblock"><code>function calculateTotal(items) { return items.length; }</code></pre>
+      <blockquote id="quote">ציטוט בעברית שהפס שלו צריך לעבור לצד ימין.</blockquote>
+    </div>
+    <div class="message" id="stream"></div>
+    <div class="composer">
+      <textarea id="ta" placeholder="הקלד הודעה"></textarea>
+      <div id="ce" contenteditable="true" role="textbox"></div>
+    </div>
+  </main>
+</body>
+</html>

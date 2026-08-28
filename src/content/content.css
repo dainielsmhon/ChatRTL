@@ -1,0 +1,69 @@
+/*
+ * ChatRTL — תיקוני תצוגה.
+ *
+ * הסלקטורים משתמשים ב-`:not(#chatrtl-nope)` (מזהה שלא קיים בעמוד) כדי לעלות
+ * בסגוליות על כללי האתר בלי `!important` — כך שכלל ממוקד של האתר עדיין יכול
+ * לנצח, ולא שוברים עיצוב מכוון.
+ */
+
+/* יישור לפי הכיוון שנקבע לבלוק. עם dir="rtl" הערך start הוא ימין. */
+[data-chatrtl="rtl"]:not(#chatrtl-nope),
+[data-chatrtl="ltr"]:not(#chatrtl-nope) {
+  text-align: start;
+}
+
+/* רשימות: תבליט והזחה עוברים לימין. האתר מזיח בדרך כלל ב-padding-left פיזי. */
+.chatrtl-lists :is(ul, ol)[data-chatrtl="rtl"]:not(#chatrtl-nope) {
+  padding-left: 0;
+  padding-right: 1.6em;
+}
+
+.chatrtl-lists li[data-chatrtl="rtl"]:not(#chatrtl-nope) {
+  text-align: start;
+}
+
+/* ציטוט: הפס עובר מהצד השמאלי לימני. */
+blockquote[data-chatrtl="rtl"]:not(#chatrtl-nope) {
+  border-left: 0;
+  border-right: 3px solid rgba(128, 128, 128, 0.35);
+  padding-left: 0;
+  padding-right: 1em;
+}
+
+/* טבלה עברית: הכותרות והתאים מתיישרים לימין, סדר העמודות מתהפך. */
+table[data-chatrtl="rtl"]:not(#chatrtl-nope) :is(th, td) {
+  text-align: start;
+}
+
+/* קוד תמיד משמאל לימין, גם בתוך פסקה עברית. */
+.chatrtl-code-ltr [data-chatrtl="code"]:not(#chatrtl-nope) {
+  direction: ltr;
+  text-align: left;
+}
+
+.chatrtl-code-ltr [data-chatrtl="code"]:not(#chatrtl-nope) :is(code, span) {
+  direction: ltr;
+}
+
+/*
+ * בידוד דו-כיווני לרכיבים לועזיים בתוך טקסט עברי. בלי זה `foo()` בסוף משפט
+ * עברי נשבר: הסוגריים מתהפכים והפיסוק קופץ לצד הלא נכון.
+ */
+.chatrtl-isolate [data-chatrtl="rtl"] :is(code, kbd, samp, var, a, time, .katex):not(#chatrtl-nope) {
+  unicode-bidi: isolate;
+}
+
+/* נוסחאות נשארות שמאל-לימין ובמרכז. */
+.chatrtl-isolate [data-chatrtl="rtl"] .katex-display:not(#chatrtl-nope) {
+  direction: ltr;
+  text-align: center;
+}
+
+/*
+ * תיבת ההקלדה: unicode-bidi: plaintext נותן לכל שורה כיוון משלה, כך שאפשר
+ * לכתוב שורה בעברית ושורה באנגלית באותה הודעה בלי שאחת מהן תישבר.
+ */
+.chatrtl-input-plaintext:not(#chatrtl-nope) {
+  unicode-bidi: plaintext;
+  text-align: start;
+}

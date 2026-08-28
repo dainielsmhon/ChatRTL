@@ -1,0 +1,36 @@
+/* ChatRTL — עמוד ההגדרות. */
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.preview {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  background: var(--bg-soft);
+}
+
+.preview p, .preview ul, .preview blockquote { margin: 0 0 10px; }
+.preview pre {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 0 0 10px;
+}
+.preview code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; }
+.preview blockquote { border-left: 3px solid rgba(128,128,128,.35); padding-left: 1em; }
+
+.site-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+.site-row + .site-row { border-top: 1px solid var(--line); }
+.site-row .host { font-size: 13px; }
+.site-row .detail { color: var(--fg-soft); font-size: 12px; }
+
+footer { display: flex; align-items: center; justify-content: space-between; }

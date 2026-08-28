@@ -1,0 +1,14 @@
+/* ChatRTL — חלונית התוסף. */
+
+body { width: 320px; }
+
+.wrap { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+
+header.brand { align-items: flex-start; }
+
+section { display: flex; flex-direction: column; gap: 8px; }
+
+footer {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--line); padding-top: 10px; font-size: 12px;
+}

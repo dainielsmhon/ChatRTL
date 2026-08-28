@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>ChatRTL — הגדרות</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+  <link rel="stylesheet" href="../content/content.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <div class="brand-mark">א</div>
+      <div>
+        <h1>ChatRTL — הגדרות</h1>
+        <p class="muted" style="margin:2px 0 0">
+          ברירות מחדל לכל האתרים. עקיפה לאתר יחיד נעשית מהחלונית של התוסף.
+        </p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <label for="enabled"><strong>הפעלת התוסף</strong>
+          <span class="hint">כיבוי כאן עוצר את ChatRTL בכל האתרים</span>
+        </label>
+        <span class="switch"><input type="checkbox" id="enabled"><span></span></span>
+      </div>
+      <div class="row">
+        <label for="mode">מצב ברירת מחדל</label>
+        <select id="mode">
+          <option value="auto">אוטומטי — לפי תוכן הפסקה</option>
+          <option value="force-rtl">תמיד RTL</option>
+          <option value="off">כבוי</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="sensitivity">רגישות זיהוי
+          <span class="hint">
+            שמרנית = רק טקסט שרובו עברית; רגישה = מספיקה מעט עברית בפסקה
+          </span>
+        </label>
+        <select id="sensitivity">
+          <option value="conservative">שמרנית</option>
+          <option value="balanced">מאוזנת (מומלץ)</option>
+          <option value="aggressive">רגישה</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="fixInputs">כיוון אוטומטי בתיבת ההקלדה</label>
+        <span class="switch"><input type="checkbox" id="fixInputs"><span></span></span>
+      </div>
+      <div class="row">
+        <label for="perLineInput">כל שורה בתיבת ההקלדה בכיוון שלה</label>
+        <span class="switch"><input type="checkbox" id="perLineInput"><span></span></span>
+      </div>
+      <div class="row">
+        <label for="isolateInline">בידוד דו-כיווני לקוד, קישורים ונוסחאות</label>
+        <span class="switch"><input type="checkbox" id="isolateInline"><span></span></span>
+      </div>
+      <div class="row">
+        <label for="fixLists">תבליטים והזחה בצד ימין ברשימות עבריות</label>
+        <span class="switch"><input type="checkbox" id="fixLists"><span></span></span>
+      </div>
+      <div class="row">
+        <label for="keepCodeLtr">בלוקי קוד תמיד משמאל לימין</label>
+        <span class="switch"><input type="checkbox" id="keepCodeLtr"><span></span></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>תצוגה מקדימה</h2>
+      <p class="muted" style="margin:4px 0 8px">
+        אותו מנוע שרץ באתרי הצ'אט, על טקסט לדוגמה. שינוי הגדרה משפיע כאן מיד.
+      </p>
+      <div class="preview" id="preview">
+        <p>שלום! הנה הסבר קצר על מה שהתוסף עושה.</p>
+        <p>התקנתי את ה-extension עם manifest v3 ובדקתי שהוא עובד גם ב-streaming.</p>
+        <p>The Hebrew word for peace is שלום, and this paragraph should stay LTR.</p>
+        <p>אפשר להריץ <code>npm test</code> כדי לבדוק את מנוע הזיהוי (בדיקות יחידה).</p>
+        <ul>
+          <li>פריט ראשון ברשימה עברית</li>
+          <li>פריט שני עם מונח לועזי — content script</li>
+        </ul>
+        <pre dir="ltr"><code>const dir = detect(text).dir; // תמיד LTR</code></pre>
+        <blockquote>ציטוט בעברית: הפס צריך לעבור לצד ימין.</blockquote>
+      </div>
+    </section>
+
+    <section>
+      <h2>אתרים עם הגדרה מיוחדת</h2>
+      <div id="sites" class="card"></div>
+      <p class="muted" id="sites-empty">אין עדיין עקיפות לפי אתר.</p>
+    </section>
+
+    <footer>
+      <button class="btn ghost" id="reset">איפוס לברירות המחדל</button>
+      <span class="muted" id="saved"></span>
+    </footer>
+  </main>
+
+  <script src="../lib/direction.js"></script>
+  <script src="../lib/sites.js"></script>
+  <script src="../lib/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

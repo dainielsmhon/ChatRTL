@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>ChatRTL</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand">
+      <div class="brand-mark">א</div>
+      <div>
+        <h1>ChatRTL</h1>
+        <div class="status">
+          <span class="dot" id="dot"></span>
+          <span id="status-text">בודק…</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="unknown-site" class="card" hidden>
+      <p class="muted" style="margin:0 0 8px">
+        התוסף אינו מוגדר לאתר <span class="host" id="unknown-host"></span>.
+        אפשר להפעיל אותו כאן — יידרש אישור הרשאה לאתר הזה בלבד.
+      </p>
+      <button class="btn" id="enable-site">הפעל באתר הזה</button>
+    </section>
+
+    <section id="controls" hidden>
+      <h2>מצב באתר <span class="host" id="host"></span></h2>
+      <div class="segmented" id="mode">
+        <button data-mode="auto" aria-pressed="false">אוטומטי</button>
+        <button data-mode="force-rtl" aria-pressed="false">תמיד RTL</button>
+        <button data-mode="off" aria-pressed="false">כבוי</button>
+      </div>
+
+      <div class="card" id="toggles">
+        <div class="row">
+          <label for="fixInputs">כיוון בתיבת ההקלדה
+            <span class="hint">מתהפך לפי מה שמקלידים</span>
+          </label>
+          <span class="switch"><input type="checkbox" id="fixInputs"><span></span></span>
+        </div>
+        <div class="row">
+          <label for="perLineInput">כל שורה בכיוון שלה
+            <span class="hint">שורה עברית ושורה אנגלית באותה הודעה</span>
+          </label>
+          <span class="switch"><input type="checkbox" id="perLineInput"><span></span></span>
+        </div>
+        <div class="row">
+          <label for="isolateInline">בידוד קוד וקישורים
+            <span class="hint">מונע שבירה של <code dir="ltr">foo()</code> בסוף משפט עברי</span>
+          </label>
+          <span class="switch"><input type="checkbox" id="isolateInline"><span></span></span>
+        </div>
+        <div class="row">
+          <label for="fixLists">תבליטים בצד ימין</label>
+          <span class="switch"><input type="checkbox" id="fixLists"><span></span></span>
+        </div>
+        <div class="row">
+          <label for="keepCodeLtr">בלוקי קוד תמיד LTR</label>
+          <span class="switch"><input type="checkbox" id="keepCodeLtr"><span></span></span>
+        </div>
+        <div class="row">
+          <label for="sensitivity">רגישות זיהוי
+            <span class="hint">כמה עברית נדרשת כדי להפוך פסקה</span>
+          </label>
+          <select id="sensitivity">
+            <option value="conservative">שמרנית</option>
+            <option value="balanced">מאוזנת</option>
+            <option value="aggressive">רגישה</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="muted" id="counter"></span>
+      <a href="#" id="open-options">הגדרות מתקדמות</a>
+    </footer>
+  </div>
+  <script src="../lib/sites.js"></script>
+  <script src="../lib/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+/* ChatRTL — עיצוב משותף לחלונית ולעמוד ההגדרות. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-soft: #f4f5f9;
+  --fg: #16181f;
+  --fg-soft: #5b6072;
+  --line: #e3e5ec;
+  --accent: #4f46e5;
+  --accent-soft: #eceafe;
+  --ok: #16a34a;
+  --off: #9aa0b4;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161c;
+    --bg-soft: #1c1f28;
+    --fg: #eceef5;
+    --fg-soft: #a2a8bd;
+    --line: #2b2f3b;
+    --accent: #8b85ff;
+    --accent-soft: #262340;
+    --off: #6b7189;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* גובר על display של section/div — בלי זה [hidden] אינו מסתיר אלמנטי flex. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 "Segoe UI", "Noto Sans Hebrew", "Assistant", Arial, system-ui, sans-serif;
+  direction: rtl;
+}
+
+h1, h2 { margin: 0; font-weight: 650; }
+h1 { font-size: 16px; }
+h2 { font-size: 13px; color: var(--fg-soft); font-weight: 600; }
+
+a { color: var(--accent); }
+
+.brand { display: flex; align-items: center; gap: 8px; }
+
+.brand-mark {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 15px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  padding: 10px 12px;
+}
+
+.row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 7px 0;
+}
+
+.row + .row { border-top: 1px solid var(--line); }
+.row label { cursor: pointer; }
+.row .hint { display: block; font-size: 11.5px; color: var(--fg-soft); }
+
+.status { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--off); }
+.dot.on { background: var(--ok); }
+.host { font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+
+/* בורר מצב: שלושה כפתורים צמודים */
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+
+.segmented button {
+  appearance: none; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg);
+  color: var(--fg); border-radius: 8px; padding: 7px 4px;
+  font: inherit; font-size: 12.5px;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+select, input[type="text"] {
+  font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px;
+}
+
+/* מתג הפעלה/כיבוי */
+.switch { position: relative; width: 38px; height: 22px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+
+.switch span {
+  position: absolute; inset: 0; border-radius: 999px;
+  background: var(--off); transition: background 120ms ease;
+  pointer-events: none;
+}
+
+.switch span::after {
+  content: ""; position: absolute; top: 3px; right: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; transition: transform 120ms ease;
+}
+
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::after { transform: translateX(-16px); }
+.switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.muted { color: var(--fg-soft); font-size: 12px; }
+.btn {
+  appearance: none; cursor: pointer; font: inherit;
+  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  border-radius: 8px; padding: 7px 12px;
+}
+.btn.ghost { background: transparent; color: var(--accent); }

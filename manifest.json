@@ -1,0 +1,100 @@
+{
+  "manifest_version": 3,
+  "name": "ChatRTL — עברית וערבית באתרי צ'אט AI",
+  "short_name": "ChatRTL",
+  "version": "1.0.0",
+  "description": "מיישר נכון טקסט עברי וערבי ב-ChatGPT, Claude, Gemini ועוד — לפי כל פסקה, גם תוך כדי כתיבה, בלי לשבור קוד.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "ChatRTL",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://chat.openai.com/*",
+    "*://claude.ai/*",
+    "*://gemini.google.com/*",
+    "*://aistudio.google.com/*",
+    "*://notebooklm.google.com/*",
+    "*://copilot.microsoft.com/*",
+    "*://*.perplexity.ai/*",
+    "*://chat.deepseek.com/*",
+    "*://grok.com/*",
+    "*://chat.mistral.ai/*",
+    "*://chat.qwen.ai/*",
+    "*://poe.com/*",
+    "*://huggingface.co/chat/*",
+    "*://openrouter.ai/*",
+    "*://*.lmarena.ai/*",
+    "*://you.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://chat.openai.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://aistudio.google.com/*",
+        "*://notebooklm.google.com/*",
+        "*://copilot.microsoft.com/*",
+        "*://*.perplexity.ai/*",
+        "*://chat.deepseek.com/*",
+        "*://grok.com/*",
+        "*://chat.mistral.ai/*",
+        "*://chat.qwen.ai/*",
+        "*://poe.com/*",
+        "*://huggingface.co/chat/*",
+        "*://openrouter.ai/*",
+        "*://*.lmarena.ai/*",
+        "*://you.com/*"
+      ],
+      "js": [
+        "src/lib/direction.js",
+        "src/lib/sites.js",
+        "src/lib/settings.js",
+        "src/content/content.js"
+      ],
+      "css": [
+        "src/content/content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-site": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "הפעלה/כיבוי של ChatRTL באתר הנוכחי"
+    }
+  }
+}
