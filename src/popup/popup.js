@@ -24,15 +24,21 @@
     return chrome.permissions.contains({ origins: ['*://' + host + '/*'] }).catch(() => false);
   }
 
+  function statusText(state, allowed) {
+    const o = opts();
+    if (!host) return 'אין אתר פעיל';
+    if (!allowed) return 'לא מופעל באתר הזה';
+    if (o.mode === 'off') return 'כבוי באתר זה';
+    // האתר מוגדר, אבל ה-content script לא ענה: העמוד נטען לפני ההפעלה.
+    if (!state) return 'מופעל — יש לרענן את העמוד';
+    return o.mode === 'force-rtl' ? 'פעיל — תמיד RTL' : 'פעיל — זיהוי אוטומטי';
+  }
+
   function render(state) {
     const o = opts();
     const on = o.mode !== 'off';
-    $('dot').classList.toggle('on', on);
-    $('status-text').textContent = !host
-      ? 'אין אתר פעיל'
-      : on
-        ? (o.mode === 'force-rtl' ? 'פעיל — תמיד RTL' : 'פעיל — זיהוי אוטומטי')
-        : 'כבוי באתר זה';
+    $('dot').classList.toggle('on', on && Boolean(state));
+    $('status-text').textContent = statusText(state, !$('controls').hidden);
     $('host').textContent = host;
     for (const btn of document.querySelectorAll('#mode button')) {
       btn.setAttribute('aria-pressed', String(btn.dataset.mode === o.mode));
@@ -69,6 +75,8 @@
     $('unknown-site').hidden = allowed || !host;
     $('controls').hidden = !allowed;
     $('unknown-host').textContent = host;
+    // אתר שנוסף ידנית אפשר גם להסיר; אתרי ברירת המחדל אינם ניתנים להסרה.
+    $('remove-site').hidden = !allowed || Sites.configFor(host).known;
 
     render(await pageState());
   }
@@ -88,6 +96,13 @@
     const granted = await chrome.permissions.request({ origins: ['*://' + host + '/*'] });
     if (!granted) return;
     await chrome.runtime.sendMessage({ type: 'chatrtl:enableHost', host, tabId: tab.id });
+    await init();
+  });
+
+  document.getElementById('remove-site').addEventListener('click', async () => {
+    await chrome.runtime.sendMessage({ type: 'chatrtl:disableHost', host });
+    await chrome.permissions.remove({ origins: ['*://' + host + '/*'] });
+    await Settings.saveSite(host, { mode: null });
     await init();
   });
 

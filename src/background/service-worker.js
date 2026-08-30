@@ -78,13 +78,7 @@ async function unregisterHost(host) {
   await chrome.scripting.unregisterContentScripts({ ids: ['chatrtl-' + host] }).catch(() => {});
 }
 
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg && msg.type === 'chatrtl:inject' && msg.tabId) {
-    injectInto(msg.tabId)
-      .then(() => sendResponse({ ok: true }))
-      .catch((err) => sendResponse({ ok: false, error: String(err) }));
-    return true;
-  }
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg && msg.type === 'chatrtl:enableHost' && msg.host) {
     (async () => {
       await registerHost(msg.host);
@@ -96,9 +90,6 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg && msg.type === 'chatrtl:disableHost' && msg.host) {
     unregisterHost(msg.host).then(() => sendResponse({ ok: true }));
     return true;
-  }
-  if (msg && msg.type === 'chatrtl:badge' && sender.tab) {
-    refreshBadge(sender.tab.id, sender.tab.url || '').catch(() => {});
   }
   return undefined;
 });

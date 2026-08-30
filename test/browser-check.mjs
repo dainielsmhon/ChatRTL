@@ -171,6 +171,16 @@ async function run() {
     check('החלונית נטענת ומדווחת מצב',
       Boolean((await popup.textContent('#status-text') || '').trim()));
     check('אין שגיאות JS בממשקי התוסף', uiErrors.length === 0, uiErrors.join('; '));
+
+    /* --- הוספה והסרה של אתר: החיווט חלונית -> service worker -> scripting --- */
+    const listIds = () => worker.evaluate(async () =>
+      (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id));
+    await popup.evaluate(() => chrome.runtime.sendMessage({ type: 'chatrtl:enableHost', host: 'claude.ai' }));
+    check('הפעלת אתר רושמת content script דינמי', (await listIds()).includes('chatrtl-claude.ai'),
+      (await listIds()).join(', '));
+    await popup.evaluate(() => chrome.runtime.sendMessage({ type: 'chatrtl:disableHost', host: 'claude.ai' }));
+    check('הסרת אתר מבטלת את הרישום', !(await listIds()).includes('chatrtl-claude.ai'),
+      (await listIds()).join(', '));
   } finally {
     await context.close();
   }

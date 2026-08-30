@@ -286,7 +286,6 @@
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg || !msg.type) return;
-    if (msg.type === 'chatrtl:rescan') { restart().then(() => sendResponse({ ok: true })); return true; }
     if (msg.type === 'chatrtl:state') {
       sendResponse({
         ok: true,
