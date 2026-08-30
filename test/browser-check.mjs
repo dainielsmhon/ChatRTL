@@ -172,6 +172,13 @@ async function run() {
       Boolean((await popup.textContent('#status-text') || '').trim()));
     check('אין שגיאות JS בממשקי התוסף', uiErrors.length === 0, uiErrors.join('; '));
 
+    /* --- הבאדג' על האייקון --- */
+    const badge = await worker.evaluate(async () => {
+      const [tab] = await chrome.tabs.query({ url: 'https://chatgpt.com/*' });
+      return tab ? chrome.action.getBadgeText({ tabId: tab.id }) : null;
+    });
+    check('הבאדג' + "'" + ' מסמן שהתוסף פעיל בלשונית', badge === 'א', `badge=${JSON.stringify(badge)}`);
+
     /* --- הוספה והסרה של אתר: החיווט חלונית -> service worker -> scripting --- */
     const listIds = () => worker.evaluate(async () =>
       (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id));

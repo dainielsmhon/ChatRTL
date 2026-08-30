@@ -118,7 +118,7 @@ test/                  — בדיקות יחידה + בדיקת קצה-לקצה 
 
 ```bash
 npm test              # 19 בדיקות יחידה למנוע הזיהוי ולהגדרות
-npm run test:browser  # 30 בדיקות בכרום אמיתי עם התוסף טעון (דורש playwright)
+npm run test:browser  # 31 בדיקות בכרום אמיתי עם התוסף טעון (דורש playwright)
 npm run lint
 npm run icons         # יצירת קבצי ה-PNG מחדש
 npm run zip           # אריזה להעלאה לחנות
